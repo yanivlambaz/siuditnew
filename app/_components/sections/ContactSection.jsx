@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Sparkles, ShieldCheck, Clock, MapPin, BadgeCheck, Landmark, Phone, MessageCircle } from "lucide-react";
 import Container from "../ui/Container";
 import LeadForm from "../LeadForm";
+import Reviews from "../Reviews";
 import { ContactPanelArt } from "../illustrations/Scenes";
 import Button from "../ui/Button";
 import { buildTelHrefClient, buildWhatsappHrefClient } from "../leadCapture/contactHref";
@@ -15,11 +16,12 @@ import {
   ORG_PLACEMENT_LICENSE_NO,
   ORG_PLACEMENT_LICENSE_URL,
 } from "../../lib/orgInfo";
+import { NURSE_LICENSE_CHIP } from "../../lib/croConstants";
 
 const easing = [0.22, 1, 0.36, 1];
 
 const HIGHLIGHTS = [
-  { icon: BadgeCheck, label: "אחיות עם רישיון תקף ושיבוץ מתאים" },
+  { icon: BadgeCheck, label: NURSE_LICENSE_CHIP },
   { icon: Clock, label: "חזרה מהירה · זמינות סביב השעון" },
   { icon: MapPin, label: "תיאום בפריסה ארצית" },
   { icon: ShieldCheck, label: "שקיפות: מה כן ומה לא נכלל" },
@@ -70,7 +72,7 @@ export default function ContactSection({ defaultCity = "" }) {
                 <div className="relative">
                   <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-[11.5px] font-bold uppercase tracking-[0.18em] text-white/95 ring-1 ring-white/20 backdrop-blur">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
-                    זמינים עכשיו · חוזרים תוך דקות
+                    זמינים עכשיו · מענה אנושי 24/7
                   </p>
                   <h2 className="mt-7 text-balance text-[32px] font-extrabold leading-[1.08] tracking-tight text-white sm:text-[42px]">
                     שיחה קצרה — לפני שהלילה נהיה עמוס מדי
@@ -160,11 +162,12 @@ export default function ContactSection({ defaultCity = "" }) {
                   השאירו פרטים
                 </h3>
                 <p className="mt-1.5 text-[13.5px] font-medium text-slate-500">
-                  3 שדות · חוזרים תוך דקות · ללא התחייבות
+                  3 שדות · ללא התחייבות
                 </p>
                 <div className="mt-7">
                   <LeadForm defaultCity={defaultCity} />
                 </div>
+                <Reviews className="mt-8" />
               </div>
             </div>
           </div>

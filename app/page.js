@@ -25,11 +25,11 @@ import { absoluteUrl, canonicalPath } from "./lib/seo";
 import { publicWhatsappHref } from "./lib/contactUrls";
 import { orgTelHref } from "./lib/orgPhone";
 import { serializeJsonLd } from "./lib/serializeJsonLd";
+import { SITE_META_DESCRIPTION } from "./lib/croConstants";
 
 export const metadata = {
   title: "סיעודית · שירות אחיות 24/7 | אחות פרטית לבית ולבית חולים",
-  description:
-    "אחיות מוסמכות משרד הבריאות לליווי בבית ובבית חולים: ניטור, ניהול תרופות לפי הוראה, המשכיות אחרי שחרור ושקט למשפחה. מענה מהיר ופריסה ארצית.",
+  description: SITE_META_DESCRIPTION,
   alternates: canonicalPath("/"),
   openGraph: {
     type: "website",

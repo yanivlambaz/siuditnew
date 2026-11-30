@@ -5,7 +5,7 @@ import { ArrowLeft, Phone, MessageCircle } from "lucide-react";
 import Container from "../ui/Container";
 import Button from "../ui/Button";
 import { buildTelHrefClient, buildWhatsappHrefClient } from "../leadCapture/contactHref";
-import { track } from "../../lib/analytics";
+import { trackPhoneClick, trackWhatsappClick } from "../../lib/analytics";
 
 const easing = [0.22, 1, 0.36, 1];
 
@@ -43,7 +43,7 @@ export default function FinalCTA() {
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-300 opacity-75" />
             <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
           </span>
-          זמינים עכשיו · חוזרים תוך דקות
+          זמינים עכשיו · מענה אנושי 24/7
         </motion.p>
 
         <motion.h2
@@ -101,7 +101,7 @@ export default function FinalCTA() {
             href={telHref}
             variant="outline"
             size="xl"
-            onClick={() => track("phone_click", { location: "final_cta" })}
+            onClick={() => trackPhoneClick("footer")}
           >
             <Phone className="h-5 w-5" strokeWidth={2.4} />
             חייגו למענה אנושי 24/7
@@ -113,7 +113,7 @@ export default function FinalCTA() {
             rel="noreferrer"
             variant="whatsapp"
             size="xl"
-            onClick={() => track("whatsapp_click", { location: "final_cta" })}
+            onClick={() => trackWhatsappClick("footer")}
           >
             <MessageCircle className="h-5 w-5" strokeWidth={2.2} />
             שלחו הודעה להתאמה אישית

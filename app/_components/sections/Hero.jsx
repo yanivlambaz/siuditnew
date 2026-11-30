@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import Container from "../ui/Container";
 import Button from "../ui/Button";
-import { track } from "../../lib/analytics";
+import { track, trackPhoneClick, trackWhatsappClick } from "../../lib/analytics";
 
 /** Official homepage hero photo — professional home nursing care. */
 const HERO_IMAGE = "/images/siudit-home-nursing-care.png";
@@ -103,7 +103,7 @@ export default function Hero({ whatsappHref, telHref }) {
                 </Button>
                 <a
                   href={telHref}
-                  onClick={() => track("phone_click", { location: "hero" })}
+                  onClick={() => trackPhoneClick("hero")}
                   className="inline-flex items-center justify-center gap-2 rounded-full px-2 py-2 text-[14px] font-extrabold text-[#0a1f44] underline-offset-4 transition hover:text-[#1f6bff] hover:underline"
                 >
                   <Phone className="h-[18px] w-[18px] text-[#1f6bff]" strokeWidth={2.4} />
@@ -190,7 +190,7 @@ function HeroMediaPanel({ whatsappHref }) {
             </span>
             <div className="min-w-0 text-start">
               <p className="text-[12px] font-extrabold text-[#0a1f44]">תגובה מהירה</p>
-              <p className="text-[11px] font-medium text-slate-600">מיון ראשוני תוך דקות בערוצים שלכם</p>
+              <p className="text-[11px] font-medium text-slate-600">מענה אנושי בטלפון או WhatsApp</p>
             </div>
           </div>
         </div>
@@ -199,6 +199,7 @@ function HeroMediaPanel({ whatsappHref }) {
           href={whatsappHref}
           target="_blank"
           rel="noreferrer"
+          onClick={() => trackWhatsappClick("hero")}
           className="relative z-[3] mt-3 flex items-center justify-center gap-2 rounded-2xl border border-emerald-200/80 bg-emerald-50/95 py-2.5 text-[12.5px] font-extrabold text-emerald-900 shadow-sm transition hover:bg-emerald-50 sm:absolute sm:top-5 sm:mt-0 sm:inline-flex sm:px-4 sm:py-2 sm:end-4"
         >
           <MessageCircle className="h-4 w-4 text-[#128C7E]" strokeWidth={2.3} />

@@ -9,9 +9,9 @@ export default function TopicPillarSection() {
     <section className="relative scroll-mt-nav border-t border-slate-200/80 bg-[#f7f9fc]/60 py-16 sm:py-20">
       <Container size="wide">
         <SectionHeading
-          eyebrow="מפת תוכן וסמכות נושאית"
+          eyebrow="מדריכים ושירותים"
           title="שירותים ומדריכים"
-          subtitle="כל ציר מרכז קישורים פנימיים לדפי שירות ולבלוג — כדי לחזק עומק נושאי ולמצוא מהר את הצעד הבא."
+          subtitle="קישורים מהירים לדפי שירות ולמדריכים — למצוא את הצעד הבא."
         />
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
           {topicPillars.map((pillar) => {
@@ -82,7 +82,7 @@ export default function TopicPillarSection() {
           </Link>
           <span className="text-slate-300">·</span>
           <Link href="/guides" className="text-[#1f6bff] hover:underline">
-            עמוד עוגן — מפת הנושאים
+            מדריכים ושירותים {/* TODO: לאשר נוסח */}
           </Link>
         </p>
       </Container>

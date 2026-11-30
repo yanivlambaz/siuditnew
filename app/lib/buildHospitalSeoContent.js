@@ -1,3 +1,5 @@
+import { NURSE_LICENSE_TEXT } from "./croConstants";
+
 /**
  * @param {import('../_data/hospitals.js').Hospital} h
  * @param {string} cityName
@@ -15,7 +17,7 @@ export function buildHospitalFaq(h, cityName) {
     },
     {
       q: `האם האחיות מוסמכות?`,
-      a: `אנו משבצים אחיות בעלות רישיון תקף של משרד הבריאות וניסיון קליני מתאים. פעולות מבוצעות במסגרת ההנחיה הרפואית — לא מחליפות החלטות רופא.`,
+      a: `${NURSE_LICENSE_TEXT} פעולות מבוצעות במסגרת ההנחיה הרפואית — לא מחליפות החלטות רופא.`,
     },
     {
       q: `כמה זה עולה ליד ${n}?`,

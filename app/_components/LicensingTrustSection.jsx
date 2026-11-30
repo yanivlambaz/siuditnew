@@ -7,6 +7,7 @@ import {
   ORG_PLACEMENT_LICENSE_NO,
   ORG_PLACEMENT_LICENSE_URL,
 } from "../lib/orgInfo";
+import { NURSE_LICENSE_TEXT } from "../lib/croConstants";
 
 /**
  * Reusable E-E-A-T / licensing strip — calmer, institutional tone.
@@ -27,8 +28,7 @@ export default function LicensingTrustSection({ compact = false }) {
             סמכות קלינית בליווי מקצועי שוטף
           </h2>
           <p className="mt-4 text-pretty text-[15px] leading-[1.75] text-slate-600">
-            השיבוץ נעשה לאחר בדיקת רישיון אחות בתוקף מול משרד הבריאות, התאמת ניסיון למצב הטיפולי, ותיעוד מה נכלל במסגרת ההוראה הרפואית.
-            אנחנו לא מחליפים רופאים, לא מבטיחים תוצאות רפואיות, ולא מצמצמים את המציאות לשורת מכירה אחת.
+            {NURSE_LICENSE_TEXT} אנחנו לא מחליפים רופאים, לא מבטיחים תוצאות רפואיות, ולא מצמצמים את המציאות לשורת מכירה אחת.
           </p>
         </div>
 
@@ -98,7 +98,7 @@ const BLOCKS = [
   {
     icon: FileCheck2,
     title: "אימות רישוי",
-    body: "רישיון אחות בתוקף ורלוונטיות ניסיון לסוג הפנייה — לפני כל שיבוץ לטיפול בבית או בבית חולים.",
+    body: NURSE_LICENSE_TEXT,
   },
   {
     icon: Scale,

@@ -6,6 +6,7 @@ import "./globals.css";
 import { safePrimarySiteGraphJsonLdString } from "./lib/seo";
 import CookieConsentManager from "./_components/cookies/CookieConsentManager";
 import AttributionCapture from "./_components/AttributionCapture";
+import { SITE_META_DESCRIPTION } from "./lib/croConstants";
 
 const heebo = Heebo({
   subsets: ["hebrew", "latin"],
@@ -16,8 +17,7 @@ const heebo = Heebo({
 
 export const metadata = {
   title: "סיעודית · שירות אחיות 24/7 | אחות פרטית לבית ולבית חולים",
-  description:
-    "אחיות מוסמכות משרד הבריאות לליווי בבית ובבית חולים: ניטור, ניהול תרופות לפי הוראה, המשכיות אחרי שחרור ושקט למשפחה. מענה מהיר ופריסה ארצית.",
+  description: SITE_META_DESCRIPTION,
   metadataBase: new URL("https://siudit.co.il"),
   verification: {
     google: "Nyo7xi4uWrKpm2tUF26bCt-WphJ_0-OvMCwiio9sHwY",
@@ -53,13 +53,18 @@ window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 window.gtag = window.gtag || gtag;
 gtag('consent','default',{
+  ad_storage:'granted',
+  ad_user_data:'granted',
+  ad_personalization:'granted',
+  analytics_storage:'granted'
+});
+gtag('consent','default',{
   ad_storage:'denied',
   ad_user_data:'denied',
   ad_personalization:'denied',
   analytics_storage:'denied',
-  functionality_storage:'granted',
-  security_storage:'granted',
-  wait_for_update:500
+  wait_for_update:500,
+  region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']
 });
 try{
   var raw = localStorage.getItem('siudit_cookie_consent_v1');

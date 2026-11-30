@@ -26,6 +26,7 @@ import { FAQ as GLOBAL_FAQ } from "./sections/faqData";
 import { breadcrumbJsonLd, faqPageJsonLd } from "../lib/seo";
 import { publicWhatsappHref } from "../lib/contactUrls";
 import { serializeJsonLd } from "../lib/serializeJsonLd";
+import { SHIFT_MINIMUM_NOTE } from "../lib/croConstants";
 
 export default function ServiceSeoPage({ service }) {
   const whatsappHref = publicWhatsappHref();
@@ -262,6 +263,14 @@ export default function ServiceSeoPage({ service }) {
             </div>
           </Container>
         </article>
+
+        {(service.slug === "iv-treatment-home" || service.slug === "home-medical-supervision") ? (
+          <Container size="wide" className="-mt-6 mb-2">
+            <p className="rounded-2xl border border-amber-200/90 bg-amber-50/90 px-4 py-3 text-center text-[14px] font-semibold text-amber-950">
+              {SHIFT_MINIMUM_NOTE}
+            </p>
+          </Container>
+        ) : null}
 
         <ContactSection />
         <FinalCTA />

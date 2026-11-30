@@ -22,6 +22,7 @@ import { absoluteUrl, canonicalPath, citiesNationwideHubGraphJsonLd } from "../l
 import { orgPhoneDisplayIl, orgTelHref } from "../lib/orgPhone";
 import { publicWhatsappHref } from "../lib/contactUrls";
 import { serializeJsonLd } from "../lib/serializeJsonLd";
+import { NURSE_LICENSE_TEXT } from "../lib/croConstants";
 
 const FEATURED_SLUGS = ["tel-aviv", "jerusalem", "haifa", "beer-sheva", "netanya", "rishon-lezion"];
 
@@ -90,7 +91,7 @@ export default function CitiesIndexPage() {
                   שירות רפואי פרטי ארצי — מענה ליד כל בית חולים ומדריך מקומי לכל עיר מרכזית
                 </h1>
                 <p className="mt-5 max-w-2xl text-[16px] leading-relaxed text-slate-200 sm:text-[17px]">
-                  סיעודית מנגישה אחיות מוסמכות משרד הבריאות לכל שלב — אשפוז, שחרור, החלמה בבית והמשכיות טיפולית —
+                  סיעודית מנגישה ליווי אחות פרטית לכל שלב — אשפוז, שחרור, החלמה בבית והמשכיות טיפולית. {NURSE_LICENSE_TEXT}{" "}
                   עם תיעוד מקצועי, שפות מרובות והיכרות מעשית עם בתי החולים שבהם אתם נמצאים. זהו לא רשימת ערים: זו נקודת
                   הכניסה הארצית שלכם לייעוץ, לשיבוץ ולשקט נפשי.
                 </p>
@@ -158,7 +159,7 @@ export default function CitiesIndexPage() {
               </div>
               <ul className="grid shrink-0 gap-3 sm:grid-cols-2">
                 {[
-                  "אחיות עם רישיון מוסמך — בדיקה לפני כל שיבוץ",
+                  NURSE_LICENSE_TEXT,
                   "התאמת שפה, מגזר וניסיון קליני (גריאטריה, ילדים, אונקולוגיה ועוד)",
                   "תיעוד ושיחת תיאום מסודרת מול בית החולים כשצריך",
                   "המשכיות מהמחלקה לבית — אותה שפה טיפולית",

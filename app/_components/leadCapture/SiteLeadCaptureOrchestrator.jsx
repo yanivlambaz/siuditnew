@@ -2,138 +2,127 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import PremiumLeadDialog from "./PremiumLeadDialog";
-import ScrollFloatingLeadCta from "./ScrollFloatingLeadCta";
 import { buildTelHrefClient } from "./contactHref";
 import {
-  STORAGE_WELCOME,
   STORAGE_EXIT,
   MS_12H,
-  MS_24H,
   canShowAfterTTL,
   markShownAt,
   hasSessionFlag,
   setSessionFlag,
+  SESSION_WELCOME_POPUP,
+  SESSION_MATCHING_ACTIVE,
+  SESSION_LEAD_FORM_ACTIVE,
 } from "./leadCaptureStorage";
 import { getDocumentScrollPercent } from "./scrollUtils";
+import { dispatchSiuditOverlay } from "../../lib/siuditUiEvents";
 
-const FLOAT_ONCE = "siudit:lc:float-once";
+export { SESSION_MATCHING_ACTIVE, SESSION_LEAD_FORM_ACTIVE };
+
+function isUserInLeadFlow() {
+  if (hasSessionFlag(SESSION_MATCHING_ACTIVE) || hasSessionFlag(SESSION_LEAD_FORM_ACTIVE)) return true;
+  if (typeof document === "undefined") return false;
+  const active = document.activeElement;
+  if (!active) return false;
+  return Boolean(active.closest("#matching, #contact, form"));
+}
+
+function canShowWelcomePopup() {
+  if (hasSessionFlag(SESSION_WELCOME_POPUP)) return false;
+  if (isUserInLeadFlow()) return false;
+  return true;
+}
 
 /**
- * Homepage: welcome (6–8s) + exit intent + mid-scroll floating CTA.
- * Standard: exit + floating CTA (no timed welcome).
+ * Homepage: welcome popup (30s or 60% scroll, once/session) + desktop exit intent only.
+ * Standard: desktop exit intent only.
+ * לכל היותר שכבה צפה אחת (מלבד הסרגל הקבוע) — אין ScrollFloatingLeadCta.
  */
 export default function SiteLeadCaptureOrchestrator({ whatsappHref, siteMode = "standard" }) {
   const isHome = siteMode === "home";
   const telHref = buildTelHrefClient();
 
   const [modalKind, setModalKind] = useState(null);
-  const [floatVisible, setFloatVisible] = useState(false);
-
   const modalOpenRef = useRef(false);
-  const maxScrollYRef = useRef(0);
-  const maxPctRef = useRef(0);
-  const lastYRef = useRef(0);
-  const lastTRef = useRef(0);
+  const welcomeTimerRef = useRef(null);
+  const scrollTriggeredRef = useRef(false);
 
   useEffect(() => {
     modalOpenRef.current = modalKind != null;
+    dispatchSiuditOverlay(modalKind != null, `lead-modal-${modalKind ?? "closed"}`);
   }, [modalKind]);
 
   const closeModal = useCallback(() => setModalKind(null), []);
 
-  /* Welcome — homepage only, 6–8s jitter, 24h cadence */
-  useEffect(() => {
-    if (!isHome) return;
-    if (typeof window === "undefined") return;
-    if (!canShowAfterTTL(STORAGE_WELCOME, MS_24H)) return;
-
-    const delay = 6000 + Math.floor(Math.random() * 2000);
-    const t = window.setTimeout(() => {
-      setModalKind((cur) => {
-        if (cur) return cur;
-        markShownAt(STORAGE_WELCOME);
-        return "welcome";
-      });
-    }, delay);
-    return () => window.clearTimeout(t);
-  }, [isHome]);
-
-  /* Exit: desktop mouse-leave; mobile scroll-back after depth — 12h cadence */
-  useEffect(() => {
-    if (typeof window === "undefined" || typeof document === "undefined") return;
-    if (!canShowAfterTTL(STORAGE_EXIT, MS_12H)) return;
-
-    const coarse = window.matchMedia?.("(pointer: coarse)")?.matches ?? false;
-
-    const considerExit = () => {
-      setModalKind((cur) => {
-        if (cur) return cur;
-        if (!canShowAfterTTL(STORAGE_EXIT, MS_12H)) return cur;
-        markShownAt(STORAGE_EXIT);
-        return "exit";
-      });
-    };
-
-    if (!coarse) {
-      function onMouseLeave(e) {
-        if (modalOpenRef.current) return;
-        if (e.clientY > 0) return;
-        considerExit();
-        document.removeEventListener("mouseleave", onMouseLeave);
-      }
-      document.addEventListener("mouseleave", onMouseLeave);
-      return () => document.removeEventListener("mouseleave", onMouseLeave);
-    }
-
-    lastYRef.current = window.scrollY;
-    lastTRef.current = Date.now();
-
-    function onScroll() {
-      if (modalOpenRef.current) return;
-      const y = window.scrollY;
-      const pct = getDocumentScrollPercent();
-      const now = Date.now();
-      maxScrollYRef.current = Math.max(maxScrollYRef.current, y);
-      maxPctRef.current = Math.max(maxPctRef.current, pct);
-      const dt = Math.max(1, now - lastTRef.current);
-      const dy = y - lastYRef.current;
-      const velocity = dy / dt;
-      lastYRef.current = y;
-      lastTRef.current = now;
-
-      if (maxPctRef.current >= 0.32 && y < maxScrollYRef.current - 140 && velocity < -0.35 && y > 80) {
-        considerExit();
-        window.removeEventListener("scroll", onScroll);
-      }
-    }
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+  const openWelcome = useCallback(() => {
+    if (!canShowWelcomePopup()) return;
+    setModalKind((cur) => {
+      if (cur) return cur;
+      setSessionFlag(SESSION_WELCOME_POPUP);
+      return "welcome";
+    });
   }, []);
 
-  /* First time user crosses ~48% depth — compact floating CTA, once per session */
+  /* Welcome — homepage: 30s OR 60% scroll, פעם בביקור */
   useEffect(() => {
-    if (typeof window === "undefined") return undefined;
+    if (!isHome || typeof window === "undefined") return undefined;
+    if (!canShowWelcomePopup()) return undefined;
+
+    welcomeTimerRef.current = window.setTimeout(() => {
+      if (!canShowWelcomePopup()) return;
+      openWelcome();
+    }, 30_000);
 
     function onScroll() {
-      if (modalOpenRef.current) return;
-      if (hasSessionFlag(FLOAT_ONCE)) return;
-      if (getDocumentScrollPercent() < 0.48) return;
-      setSessionFlag(FLOAT_ONCE);
-      setFloatVisible(true);
+      if (scrollTriggeredRef.current) return;
+      if (!canShowWelcomePopup()) return;
+      if (getDocumentScrollPercent() < 0.6) return;
+      scrollTriggeredRef.current = true;
+      if (welcomeTimerRef.current) {
+        window.clearTimeout(welcomeTimerRef.current);
+        welcomeTimerRef.current = null;
+      }
+      openWelcome();
       window.removeEventListener("scroll", onScroll);
     }
 
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
-  const dismissFloat = useCallback(() => setFloatVisible(false), []);
+    return () => {
+      if (welcomeTimerRef.current) window.clearTimeout(welcomeTimerRef.current);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [isHome, openWelcome]);
 
-  const floatToForm = useCallback(() => {
-    setFloatVisible(false);
-    setModalKind((cur) => (cur ? cur : "exit"));
+  /* Exit intent — דסקטופ בלבד (≥768px), פעם ב-12 שעות */
+  useEffect(() => {
+    if (typeof window === "undefined" || typeof document === "undefined") return undefined;
+    if (!canShowAfterTTL(STORAGE_EXIT, MS_12H)) return undefined;
+
+    const desktop = window.matchMedia?.("(min-width: 768px)")?.matches ?? false;
+    if (!desktop) return undefined;
+
+    function considerExit() {
+      if (modalOpenRef.current) return;
+      if (!canShowAfterTTL(STORAGE_EXIT, MS_12H)) return;
+      if (isUserInLeadFlow()) return;
+      setModalKind((cur) => {
+        if (cur) return cur;
+        markShownAt(STORAGE_EXIT);
+        return "exit";
+      });
+    }
+
+    function onMouseLeave(e) {
+      if (modalOpenRef.current) return;
+      if (e.clientY > 0) return;
+      considerExit();
+      document.removeEventListener("mouseleave", onMouseLeave);
+    }
+
+    document.addEventListener("mouseleave", onMouseLeave);
+    return () => document.removeEventListener("mouseleave", onMouseLeave);
   }, []);
 
   return (
@@ -153,13 +142,6 @@ export default function SiteLeadCaptureOrchestrator({ whatsappHref, siteMode = "
         whatsappHref={whatsappHref}
         telHref={telHref}
         leadMeta={{ source: "popup-exit" }}
-      />
-      <ScrollFloatingLeadCta
-        visible={floatVisible && modalKind == null}
-        onDismiss={dismissFloat}
-        onCta={floatToForm}
-        whatsappHref={whatsappHref}
-        telHref={telHref}
       />
     </>
   );

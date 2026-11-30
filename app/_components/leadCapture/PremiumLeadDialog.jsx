@@ -18,6 +18,8 @@ import Button from "../ui/Button";
 import FormPrivacyNote from "../legal/FormPrivacyNote";
 import { dispatchSiuditOverlay } from "../../lib/siuditUiEvents";
 import { submitLead } from "../../lib/submitLead";
+import { trackGenerateLead, trackPhoneClick, trackWhatsappClick } from "../../lib/analytics";
+import { CALLBACK_PROMISE, NURSE_LICENSE_CHIP, NURSE_LICENSE_TEXT } from "../../lib/croConstants";
 
 const spring = { type: "spring", damping: 26, stiffness: 320 };
 const ease = [0.22, 1, 0.36, 1];
@@ -28,8 +30,8 @@ const COPY = {
     title: "זקוקים לאחות פרטית במהירות?",
     subtitle:
       "אחיות ואחים מוסמכים זמינים 24/7 לבתי חולים, טיפול ביתי והתאוששות לאחר ניתוח",
-    reassurance: "נחזור אליכם תוך דקות",
-    urgency: "זמינות מיידית · רישוי משרד הבריאות · ללא התחייבות",
+    reassurance: CALLBACK_PROMISE,
+    urgency: `זמינות מיידית · ${NURSE_LICENSE_CHIP} · ללא התחייבות`,
     telLabel: "חייגו עכשיו",
     waLabel: "WhatsApp מיידי",
   },
@@ -116,6 +118,7 @@ export default function PremiumLeadDialog({
       });
       const json = await res.json().catch(() => null);
       if (!res.ok) throw new Error(json?.error || "שליחה נכשלה. נסו שוב.");
+      trackGenerateLead("popup");
       setStatus({ state: "ok" });
       form.reset();
     } catch (err) {
@@ -206,7 +209,14 @@ export default function PremiumLeadDialog({
                 ) : null}
 
                 <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:flex-wrap">
-                  <Button as="a" href={tel} variant="gradient" size="lg" className="min-h-[52px] w-full sm:flex-1">
+                  <Button
+                    as="a"
+                    href={tel}
+                    variant="gradient"
+                    size="lg"
+                    className="min-h-[52px] w-full sm:flex-1"
+                    onClick={() => trackPhoneClick("popup")}
+                  >
                     <Phone className="h-5 w-5" strokeWidth={2.3} />
                     {cfg.telLabel}
                     <ArrowLeft className="h-5 w-5 opacity-80 transition-transform group-hover/btn:-translate-x-0.5" />
@@ -219,6 +229,7 @@ export default function PremiumLeadDialog({
                     variant="secondary"
                     size="lg"
                     className="min-h-[52px] w-full sm:flex-1"
+                    onClick={() => trackWhatsappClick("popup")}
                   >
                     <MessageCircle className="h-5 w-5 text-[#128C7E]" strokeWidth={2.2} />
                     {cfg.waLabel}
@@ -232,7 +243,7 @@ export default function PremiumLeadDialog({
                 <div className="flex items-center gap-3 rounded-2xl bg-slate-50/90 px-4 py-3 ring-1 ring-slate-200/80">
                   <ShieldCheck className="h-8 w-8 shrink-0 text-[#1f6bff]" strokeWidth={2} />
                   <p className="text-[12.5px] leading-snug text-slate-600">
-                    אחיות מוסמכות משרד הבריאות · התאמה אישית · דיסקרטיות מלאה
+                    {NURSE_LICENSE_TEXT} · התאמה אישית · דיסקרטיות מלאה
                   </p>
                 </div>
 

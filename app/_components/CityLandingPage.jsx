@@ -13,6 +13,7 @@ import FadeIn from "./FadeIn";
 import SeoBreadcrumbs from "./seo/SeoBreadcrumbs";
 
 import TrustStrip from "./sections/TrustStrip";
+import { NURSE_LICENSE_CHIP } from "../lib/croConstants";
 import ServicesBento from "./sections/ServicesBento";
 import CareScene from "./sections/CareScene";
 import ProcessTimeline from "./sections/ProcessTimeline";
@@ -172,7 +173,7 @@ function CityHero({ cityName, whatsappHref }) {
           <ul className="mt-10 inline-flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-[13.5px] font-semibold text-slate-600">
             <li className="inline-flex items-center gap-2">
               <ShieldCheck className="h-4 w-4 text-[#1f6bff]" strokeWidth={2.4} />
-              רישיון משרד הבריאות
+              {NURSE_LICENSE_CHIP}
             </li>
             <li className="inline-flex items-center gap-2">
               <Sparkles className="h-4 w-4 text-[#1f6bff]" strokeWidth={2.4} />

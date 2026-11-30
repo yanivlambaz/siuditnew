@@ -10,12 +10,13 @@ import { cities } from "../_data/cities";
 import { absoluteUrl, canonicalPath, faqPageJsonLd } from "../lib/seo";
 import { publicWhatsappHref } from "../lib/contactUrls";
 import { serializeJsonLd } from "../lib/serializeJsonLd";
+import { NURSE_LICENSE_TEXT } from "../lib/croConstants";
 
 /* Reuse homepage FAQ tone for index 'about the hub' */
 const GUIDE_FAQ = [
   {
-    q: "למה האתר בנוי ב'מפת נושאים'?",
-    a: "כדי לחבר בין שירותים, מדריכים ועמודים מקומיים (ערים ובתי חולים) בצורה שקוף למשתמש ולגוגל — סמכות טופית לאורך זמן.",
+    q: "למה יש כאן גם שירותים וגם מדריכים?",
+    a: "כדי לחבר בין שירותים, מדריכים ועמודים מקומיים (ערים ובתי חולים) בצורה ברורה — מהשירות הרלוונטי ועד לפרטים לפי אזור.", // TODO: לאשר נוסח
   },
   {
     q: "איך בוחרים נקודת כניסה נכונה?",
@@ -27,14 +28,14 @@ const GUIDE_FAQ = [
   },
   {
     q: "האם האחיות מוסמכות?",
-    a: "כן — השיבוץ נעשה לאחר בדיקת רישיון משרד הבריאות והתאמת ניסיון למקרה.",
+    a: `כן — ${NURSE_LICENSE_TEXT}`,
   },
 ];
 
 export const metadata = {
-  title: "מדריך סמכות — אחות פרטית בישראל | סיעודית",
+  title: "מדריכים ושירותים — אחות פרטית בישראל | סיעודית", // TODO: לאשר נוסח
   description:
-    "עמוד עוגן: מפת נושאים, שירותים, בלוג, ערים ובתי חולים — המסלול המלא לליווי אחות פרטית בפריסה ארצית.",
+    "מדריכים, שירותים, בלוג, ערים ובתי חולים — המסלול המלא לליווי אחות פרטית בפריסה ארצית.", // TODO: לאשר נוסח
   alternates: canonicalPath("/guides"),
   openGraph: { url: absoluteUrl("/guides"), locale: "he_IL" },
 };
@@ -65,7 +66,7 @@ export default function GuidesHubPage() {
           <SectionHeading
             className="mt-10"
             align="start"
-            eyebrow="Pillar + clusters"
+            eyebrow="מדריכים ושירותים" // TODO: לאשר נוסח
             title="המסלול המלא: מאחות פרטית בבית ועד ליד כל בית חולים מרכזי"
             subtitle="בחרו ציר נושא, היכנסו לשירות הרלוונטי או למדריך — ומשם המשיכו לעמוד עיר / בית חולים לפי שם החיפוש שלכם."
           />

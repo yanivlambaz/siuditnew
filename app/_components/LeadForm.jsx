@@ -1,18 +1,29 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, Loader2, AlertCircle, Sparkles } from "lucide-react";
 import { FloatingInput } from "./ui/Input";
 import Button from "./ui/Button";
 import FormPrivacyNote from "./legal/FormPrivacyNote";
 import { submitLead } from "../lib/submitLead";
+import { trackGenerateLead } from "../lib/analytics";
+import { CALLBACK_PROMISE, PRICE_TEXT } from "../lib/croConstants";
+import { SESSION_LEAD_FORM_ACTIVE, setSessionFlag } from "./leadCapture/leadCaptureStorage";
 
 const easing = [0.22, 1, 0.36, 1];
 
 export default function LeadForm({ defaultCity = "" }) {
   const [status, setStatus] = useState({ state: "idle" });
   const [shakeKey, setShakeKey] = useState(0);
+
+  useEffect(() => {
+    function onFocusIn(e) {
+      if (e.target?.closest?.("form")) setSessionFlag(SESSION_LEAD_FORM_ACTIVE);
+    }
+    document.addEventListener("focusin", onFocusIn);
+    return () => document.removeEventListener("focusin", onFocusIn);
+  }, []);
 
   async function onSubmit(e) {
     e.preventDefault();
@@ -32,10 +43,11 @@ export default function LeadForm({ defaultCity = "" }) {
       const res = await submitLead(data);
       const json = await res.json().catch(() => null);
       if (!res.ok) throw new Error(json?.error || "שליחה נכשלה. נסו שוב בעוד רגע.");
+      trackGenerateLead("footer");
       form.reset();
       setStatus({
         state: "ok",
-        message: "קיבלנו את הפרטים. נחזור אליכם תוך דקות.",
+        message: `קיבלנו את הפרטים. ${CALLBACK_PROMISE}.`,
       });
     } catch (err) {
       setStatus({
@@ -131,6 +143,8 @@ export default function LeadForm({ defaultCity = "" }) {
 
             <input type="hidden" name="serviceType" defaultValue="בית" />
 
+            <p className="text-[12px] leading-relaxed text-slate-600">{PRICE_TEXT}</p>
+
             <Button
               type="submit"
               size="lg"
@@ -152,7 +166,7 @@ export default function LeadForm({ defaultCity = "" }) {
             </Button>
 
             <p className="text-center text-[12.5px] font-medium text-slate-500">
-              חוזרים תוך דקות · ללא התחייבות · שיחה דיסקרטית
+              {CALLBACK_PROMISE} · ללא התחייבות · שיחה דיסקרטית
             </p>
 
             <FormPrivacyNote />
