@@ -3,13 +3,14 @@
 import { motion } from "framer-motion";
 import { Users, Clock, BadgeCheck, MapPin, Award, Stethoscope } from "lucide-react";
 import Container from "../ui/Container";
+import { NURSE_LICENSE_CHIP } from "../../lib/croConstants";
 
 const easing = [0.22, 1, 0.36, 1];
 
 const ITEMS = [
   { value: "פריסה ארצית", label: "ליווי בבית ובית חולים", icon: Users },
   { value: "תוך שעות", label: "תיאום טיפוסי בדחיפות", icon: Clock },
-  { value: "רישוי בתוקף", label: "אימות מול משרד הבריאות", icon: BadgeCheck },
+  { value: "רישוי בתוקף", label: NURSE_LICENSE_CHIP, icon: BadgeCheck },
   { value: "מצפון לדרום", label: "בית חולים ושחרור הביתה", icon: MapPin },
   { value: "צוות בוגר", label: "ניסיון מוסדי וקהילה", icon: Award },
   { value: "התמחויות", label: "מאשפוז ועד שיקום", icon: Stethoscope },

@@ -1,11 +1,12 @@
 import { ShieldCheck, Stethoscope, FileCheck2, AlertCircle } from "lucide-react";
 import Container from "./ui/Container";
+import { NURSE_LICENSE_TEXT } from "../lib/croConstants";
 
 const LINES = [
   {
     icon: ShieldCheck,
-    title: "רישוי משרד הבריאות",
-    text: "שיבוץ לאחיות בעלות רישיון תקף וניסיון קליני שנבדק בהתאם לסוג הפנייה.",
+    title: "רישוי ומקצועיות",
+    text: NURSE_LICENSE_TEXT,
   },
   {
     icon: Stethoscope,
@@ -29,7 +30,9 @@ export default function MedicalTrustBlock({ className = "" }) {
     <section className={["border-y border-slate-200/75 bg-white py-14 sm:py-16", className].filter(Boolean).join(" ")}>
       <Container size="wide">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-[#1851d8]">E-E-A-T רפואי</p>
+          <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-[#1851d8]">
+            הצוות המקצועי {/* TODO: לאשר נוסח */}
+          </p>
           <h2 className="mt-3 text-balance text-[26px] font-extrabold tracking-tight text-[#0a1f44] sm:text-[32px]">
             סמכות מקצועית — בלי לטשטש גבולות
           </h2>

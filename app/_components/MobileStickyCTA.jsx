@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Phone, MessageCircle, CalendarCheck } from "lucide-react";
 import { buildTelHrefClient } from "./leadCapture/contactHref";
-import { track } from "../lib/analytics";
+import { track, trackPhoneClick, trackWhatsappClick } from "../lib/analytics";
 
 const easing = [0.22, 1, 0.36, 1];
 
@@ -61,7 +61,7 @@ export default function MobileStickyCTA({ whatsappHref, availabilityHref }) {
           <div className="flex items-center gap-2">
             <a
               href={telHref}
-              onClick={() => track("phone_click", { location: "mobile_sticky" })}
+              onClick={() => trackPhoneClick("sticky_bar")}
               className="flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-2xl bg-[#0a1f44] px-4 text-[15px] font-extrabold text-white shadow-[0_12px_28px_-12px_rgba(10,31,68,0.45)] transition active:scale-[0.99]"
             >
               <Phone className="h-[18px] w-[18px] shrink-0 opacity-95" strokeWidth={2.4} />
@@ -82,7 +82,7 @@ export default function MobileStickyCTA({ whatsappHref, availabilityHref }) {
               target="_blank"
               rel="noreferrer"
               aria-label="WhatsApp מיידי"
-              onClick={() => track("whatsapp_click", { location: "mobile_sticky" })}
+              onClick={() => trackWhatsappClick("sticky_bar")}
               className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#25D366] text-white shadow-[0_10px_28px_-10px_rgba(37,211,102,0.55)] ring-2 ring-white/35 transition hover:bg-[#1ebe5b] active:scale-[0.97]"
             >
               <MessageCircle className="h-6 w-6" strokeWidth={2.2} aria-hidden />

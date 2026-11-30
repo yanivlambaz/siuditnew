@@ -1,3 +1,5 @@
+import { NURSE_LICENSE_TEXT, PRICE_TEXT } from "../lib/croConstants";
+
 /** @typedef {{ slug: string, title: string, kw: string[] }} BlogTopic */
 
 const TOPICS = [
@@ -42,7 +44,7 @@ function paragraphsForTopic(t, idx) {
   ];
   const p1 =
     `${t.title.split("—")[0].split(":")[0].trim()} הוא נושא שמעסיק משפחות רבות. ` +
-    `כאשר מחפשים ${a} ו-${b}, חשוב להבין שהאחות המוסמכת אינה \"עוזרת כללית\" אלא אשת מקצוע בעלת רישיון משרד הבריאות, שפועלת לפי הוראות רופא ומתעדת מהלכים קליניים. ` +
+    `כאשר מחפשים ${a} ו-${b}, חשוב להבין שהאחות המוסמכת אינה \"עוזרת כללית\" — ${NURSE_LICENSE_TEXT} האחות פועלת לפי הוראות רופא ומתעדת מהלכים קליניים. ` +
     `ההקשר המקומי בישראל — לרבות זמינות בתי חולים, עומסים במיון וצורך בהמשכיות טיפול בבית — הופך את השירות לרלוונטי במיוחד ${cityRefs[idx % 3]}.`;
 
   const p2 =
@@ -93,6 +95,15 @@ export function buildAllBlogPosts() {
       { h2: "מימון, ביטוח והמשך דרך", paragraphs: paragraphsForTopic(t, i).slice(4, 6) },
       { h2: "סיכום ושאלות נפוצות", paragraphs: [`להלן תשובות קצרות לשאלות נפוצות על הנושא. לייעוץ ממוקד למקרה שלכם השאירו פרטים באתר או צרו בוואטסאפ — נחזור תוך דקות.`] },
     ];
+    let intro = paragraphsForTopic(t, i)[0];
+    let faq = faqForTopic(t);
+    if (slug === "private-nurse-cost-israel") {
+      intro = `${PRICE_TEXT}\n\n${intro}`;
+      sections[0].paragraphs = [PRICE_TEXT, ...sections[0].paragraphs];
+      const restFaq = faq.filter((f) => !/מחיר|עולה|עלות/.test(f.q));
+      faq = [{ q: "כמה עולה אחות פרטית בישראל?", a: PRICE_TEXT }, ...restFaq];
+    }
+
     return {
       slug,
       title: t.title,
@@ -101,9 +112,9 @@ export function buildAllBlogPosts() {
       published: published.toISOString().slice(0, 10),
       updated: "2026-05-01",
       readMinutes: 10 + (i % 5),
-      intro: paragraphsForTopic(t, i)[0],
+      intro,
       sections,
-      faq: faqForTopic(t),
+      faq,
       relatedServiceSlugs: ["private-nurse-home", "private-nurse-hospital", "post-surgery-nurse", "elderly-care-nurse"].slice(
         0,
         3 + (i % 2),

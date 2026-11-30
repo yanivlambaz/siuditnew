@@ -19,3 +19,28 @@ export function track(event, params = {}) {
     /* ignore analytics failures — never block UX */
   }
 }
+
+function currentPagePath() {
+  if (typeof window === "undefined") return "";
+  return window.location.pathname || "";
+}
+
+/** @param {"wizard"|"hero"|"popup"|"footer"|string} formLocation */
+export function trackGenerateLead(formLocation) {
+  track("generate_lead", { form_location: formLocation, page_path: currentPagePath() });
+}
+
+/** @param {string} clickLocation */
+export function trackPhoneClick(clickLocation) {
+  track("phone_click", { click_location: clickLocation, page_path: currentPagePath() });
+}
+
+/** @param {string} clickLocation */
+export function trackWhatsappClick(clickLocation) {
+  track("whatsapp_click", { click_location: clickLocation, page_path: currentPagePath() });
+}
+
+/** @param {number} step @param {string} stepName */
+export function trackWizardStep(step, stepName) {
+  track("wizard_step", { step, step_name: stepName, page_path: currentPagePath() });
+}

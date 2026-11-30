@@ -7,6 +7,7 @@ import {
   ORG_PHONE_E164,
 } from "./orgInfo";
 import { serializeJsonLd } from "./serializeJsonLd";
+import { NURSE_LICENSE_TEXT, SITE_META_DESCRIPTION } from "./croConstants";
 
 const FALLBACK_SITE = "https://siudit.co.il";
 
@@ -98,8 +99,7 @@ export function primarySiteGraphJsonLd() {
       name: ORG_NAME,
       legalName: ORG_LEGAL_NAME,
       url: base,
-      description:
-        "אחיות מוסמכות משרד הבריאות לליווי בבית ובית חולים, המשכיות אחרי שחרור וניהול טיפול לפי הוראה רפואית. שירות ארצי בישראל.",
+      description: `${NURSE_LICENSE_TEXT} לליווי בבית ובבית חולים, המשכיות אחרי שחרור וניהול טיפול לפי הוראה רפואית. שירות ארצי בישראל.`,
       image: `${base}/images/siudit-logo.png`,
       priceRange: "$$",
       ...(phone ? { telephone: phoneE164 ?? phone } : {}),
@@ -168,7 +168,7 @@ export function organizationJsonLd(org = {}) {
     logo: org.logo ?? `${base}/images/siudit-logo.png`,
     description:
       org.description ??
-      "אחות פרטית לבית ולבית חולים בישראל. אחיות מוסמכות, זמינות לפי צורך, התאמה אישית.",
+      `אחות פרטית לבית ולבית חולים בישראל. ${NURSE_LICENSE_TEXT} זמינות לפי צורך, התאמה אישית.`,
     ...(phone ? { telephone: phoneE164 ?? phone } : {}),
     ...(email ? { email } : {}),
     ...(phone

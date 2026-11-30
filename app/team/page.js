@@ -13,6 +13,7 @@ import LicensingTrustSection from "../_components/LicensingTrustSection";
 import Button from "../_components/ui/Button";
 import { absoluteUrl, canonicalPath } from "../lib/seo";
 import { publicWhatsappHref } from "../lib/contactUrls";
+import { NURSE_LICENSE_TEXT } from "../lib/croConstants";
 
 export const metadata = {
   title: "הצוות המקצועי · תהליכי שיבוץ ובקרה | סיעודית",
@@ -31,7 +32,7 @@ const ROLES = [
   {
     icon: Shield,
     title: "בקרת רישוי ומתאים",
-    body: "בדיקת רישיון אחות בתוקף מול דרישות משרד הבריאות והתאמה למצב הטיפולי: בית, אשפוז, לילה, או שחרור מהיר.",
+    body: NURSE_LICENSE_TEXT,
   },
   {
     icon: Stethoscope,
@@ -124,7 +125,9 @@ export default function TeamPage() {
 
         <section className="border-t border-slate-200/80 bg-[#f8fafc] py-14 sm:py-16">
           <Container size="wide" className="max-w-3xl">
-            <h2 className="text-[22px] font-extrabold text-[#0a1f44] sm:text-[24px]">E-E-A-T באתר — בלי סיסמאות</h2>
+            <h2 className="text-[22px] font-extrabold text-[#0a1f44] sm:text-[24px]">
+              אמון ושקיפות באתר {/* TODO: לאשר נוסח */}
+            </h2>
             <p className="mt-4 text-[15px] leading-[1.85] text-slate-700">
               אנחנו משקיעים בתוכן מקצועי, בהפרדה ברורה בין ליווי סיעודי להחלטות רפואיות, ובקישורים פנימיים בין שירותים, ערים ובתי חולים.
               כשתראו טענה — היא אמורה להיות ניתנת לבדיקה או לעקיבה לוגית מתוך ההקשר (רישוי, גבולות תפקיד, המלצה לפנות למיון כשצריך).

@@ -5,6 +5,9 @@ export const MS_24H = 24 * 60 * 60 * 1000;
 
 export const STORAGE_WELCOME = "siudit:lc:welcomeAt";
 export const STORAGE_EXIT = "siudit:lc:exitAt";
+export const SESSION_WELCOME_POPUP = "siudit:lc:welcome-popup-session";
+export const SESSION_MATCHING_ACTIVE = "siudit:matching-started";
+export const SESSION_LEAD_FORM_ACTIVE = "siudit:lead-form-active";
 export const blogArticleKey = (slug) => `siudit:lc:blog:${slug}`;
 
 export function canShowAfterTTL(storageKey, ttlMs) {

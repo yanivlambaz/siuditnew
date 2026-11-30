@@ -27,8 +27,10 @@ import {
 import Container from "../ui/Container";
 import { FloatingInput } from "../ui/Input";
 import Button from "../ui/Button";
-import { track } from "../../lib/analytics";
+import { track, trackGenerateLead, trackWizardStep } from "../../lib/analytics";
 import { submitLead } from "../../lib/submitLead";
+import { PRICE_TEXT } from "../../lib/croConstants";
+import { SESSION_MATCHING_ACTIVE, setSessionFlag } from "../leadCapture/leadCaptureStorage";
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -60,6 +62,14 @@ const TIMING_OPTIONS = [
 
 const TOTAL_STEPS = 5;
 
+const WIZARD_STEP_NAMES = {
+  1: "location",
+  2: "help",
+  3: "timing",
+  4: "city",
+  5: "contact",
+};
+
 /** Maps the intake location to the lead API's required serviceType enum. */
 function toServiceType(location) {
   return location === "בבית חולים" ? "בית חולים" : "בית";
@@ -82,6 +92,7 @@ export default function NurseMatchingFlow() {
   function markStarted() {
     if (!startedRef.current) {
       startedRef.current = true;
+      setSessionFlag(SESSION_MATCHING_ACTIVE);
       track("matching_form_start");
     }
   }
@@ -89,7 +100,7 @@ export default function NurseMatchingFlow() {
   function choose(field, value, nextStep) {
     markStarted();
     setAnswers((a) => ({ ...a, [field]: value }));
-    track("matching_step_complete", { step: nextStep - 1, field, value });
+    trackWizardStep(nextStep - 1, WIZARD_STEP_NAMES[nextStep - 1] ?? field);
     setStep(nextStep);
   }
 
@@ -132,7 +143,7 @@ export default function NurseMatchingFlow() {
       const res = await submitLead(payload);
       const json = await res.json().catch(() => null);
       if (!res.ok) throw new Error(json?.error || "שליחה נכשלה. נסו שוב בעוד רגע.");
-      track("matching_form_submit", { location: answers.location, help: answers.help });
+      trackGenerateLead("wizard");
       setStatus({ state: "ok" });
     } catch (err) {
       setStatus({ state: "err", message: err?.message || "שליחה נכשלה. נסו שוב בעוד רגע." });
@@ -267,6 +278,7 @@ export default function NurseMatchingFlow() {
                         <h3 className="text-[19px] font-extrabold text-[#0a1f44]">
                           איך נוכל לחזור אליכם?
                         </h3>
+                        <p className="mt-2 text-[12.5px] leading-relaxed text-slate-600">{PRICE_TEXT}</p>
                         <div className="mt-5 space-y-3.5">
                           <FloatingInput
                             id="matching-name"

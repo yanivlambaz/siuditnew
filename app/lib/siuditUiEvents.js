@@ -2,7 +2,7 @@
  * Lightweight UI bus so fixed CTAs can defer to modals / third-party widgets.
  *
  * Native integrations:
- * - `PremiumLeadDialog`, `QuickLeadModal`: dispatch `siudit:overlay` when open changes.
+ * - `PremiumLeadDialog`: dispatch `siudit:overlay` when open changes.
  * - `ScrollFloatingLeadCta`: dispatches `siudit:floating-cta` for height reservation.
  *
  * Third-party cookie banners / chat widgets without dialog semantics: set
