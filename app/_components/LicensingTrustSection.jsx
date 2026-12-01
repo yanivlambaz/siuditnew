@@ -28,7 +28,7 @@ export default function LicensingTrustSection({ compact = false }) {
             סמכות קלינית בליווי מקצועי שוטף
           </h2>
           <p className="mt-4 text-pretty text-[15px] leading-[1.75] text-slate-600">
-            {NURSE_LICENSE_TEXT} אנחנו לא מחליפים רופאים, לא מבטיחים תוצאות רפואיות, ולא מצמצמים את המציאות לשורת מכירה אחת.
+            {NURSE_LICENSE_TEXT}. אנחנו לא מחליפים רופאים, לא מבטיחים תוצאות רפואיות, ולא מצמצמים את המציאות לשורת מכירה אחת.
           </p>
         </div>
 
