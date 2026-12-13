@@ -11,6 +11,8 @@ export const ATTRIBUTION_PARAM_KEYS = [
   "network",
   "device",
   "gclid",
+  "gbraid",
+  "wbraid",
 ];
 
 export const ATTRIBUTION_STORAGE_KEY = "siudit:ads:attribution";
@@ -21,6 +23,8 @@ const PLACEHOLDER_PATTERN = /^\{[a-z0-9_]+\}$/i;
 const MAX_LENGTH = {
   keyword: 500,
   gclid: 200,
+  gbraid: 500,
+  wbraid: 500,
   default: 120,
 };
 
