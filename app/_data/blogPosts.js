@@ -1,4 +1,5 @@
 import { NURSE_LICENSE_TEXT, PRICE_TEXT } from "../lib/croConstants";
+import autoArticles from "../../content/auto-articles/index.json";
 
 /** @typedef {{ slug: string, title: string, kw: string[] }} BlogTopic */
 
@@ -124,7 +125,47 @@ export function buildAllBlogPosts() {
   });
 }
 
-export const blogPosts = buildAllBlogPosts();
+/**
+ * Articles published automatically by scripts/autoblog (one per day).
+ * Stored in content/auto-articles/index.json, newest first.
+ */
+export function buildAutoBlogPosts() {
+  const manualSlugs = new Set(TOPICS.map((t) => t.slug));
+  return autoArticles
+    .filter((a) => a && a.slug && !manualSlugs.has(a.slug))
+    .map((a) => {
+      const [firstIntro = "", ...moreIntro] = a.intro || [];
+      const sections = (a.sections || []).map((sec) => ({
+        h2: sec.title,
+        paragraphs: sec.paragraphs || [],
+        ...(sec.bullets?.length ? { bullets: sec.bullets } : {}),
+      }));
+      if (moreIntro.length && sections.length) {
+        sections[0] = { ...sections[0], paragraphs: [...moreIntro, ...sections[0].paragraphs] };
+      }
+      const words = [firstIntro, ...moreIntro, ...sections.flatMap((x) => [x.h2, ...x.paragraphs, ...(x.bullets || [])])]
+        .join(" ")
+        .split(/\s+/)
+        .filter(Boolean).length;
+      return {
+        slug: a.slug,
+        title: a.title,
+        metaTitle: `${a.title} | סיעודית`,
+        metaDescription: a.description,
+        published: a.publishedAt,
+        updated: a.publishedAt,
+        readMinutes: Math.max(3, Math.ceil(words / 200)),
+        intro: firstIntro,
+        sections,
+        faq: (a.faq || []).map((f) => ({ q: f.question, a: f.answer })),
+        relatedServiceSlugs: a.relatedServiceSlugs || [],
+        relatedCitySlugs: a.relatedCitySlugs || [],
+        auto: true,
+      };
+    });
+}
+
+export const blogPosts = [...buildAutoBlogPosts(), ...buildAllBlogPosts()];
 
 export function postBySlug(slug) {
   return blogPosts.find((p) => p.slug === slug);

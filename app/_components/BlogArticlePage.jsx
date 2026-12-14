@@ -124,6 +124,13 @@ export default function BlogArticlePage({ post }) {
                       {sec.paragraphs.map((p, i) => (
                         <p key={i}>{p}</p>
                       ))}
+                      {sec.bullets?.length ? (
+                        <ul className="list-disc space-y-2 pr-6 marker:text-[#1f6bff]">
+                          {sec.bullets.map((b, i) => (
+                            <li key={i}>{b}</li>
+                          ))}
+                        </ul>
+                      ) : null}
                     </div>
                   </section>
                 ))}

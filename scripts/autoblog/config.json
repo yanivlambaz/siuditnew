@@ -1,0 +1,205 @@
+{
+  "site": {
+    "domain": "https://siudit.co.il",
+    "brand": "סיעודית",
+    "service": "אחיות פרטיות מוסמכות (בעלות רישיון אחות של משרד הבריאות ומבוטחות) לבית ולבית החולים בכל הארץ: אחרי ניתוח, לילה, קשישים, עירוי ו-IV בבית, סיעוד פליאטיבי, שיקום והשגחה רפואית.",
+    "audience": "בני משפחה בישראל שמטפלים בקרוב עם צורך רפואי-סיעודי בבית או באשפוז",
+    "tone": "מקצועי, ברור ומרגיע, בגובה העיניים. מדבר אל המשפחה בגוף שני רבים. בלי סיסמאות שיווקיות."
+  },
+  "extraRules": [
+    "האחות פועלת לפי הוראות הרופא המטפל; אל תציג אותה כמי שמחליפה רופא או קובעת טיפול.",
+    "מותר לציין שכל האחיות בעלות רישיון אחות בתוקף של משרד הבריאות ומבוטחות."
+  ],
+  "categories": [
+    "אחות פרטית",
+    "טיפול סיעודי בבית",
+    "בית חולים ואשפוז",
+    "החלמה ושיקום"
+  ],
+  "services": [
+    {
+      "slug": "private-nurse-home",
+      "name": "אחות פרטית לבית"
+    },
+    {
+      "slug": "private-nurse-hospital",
+      "name": "אחות פרטית לבית חולים"
+    },
+    {
+      "slug": "post-surgery-nurse",
+      "name": "אחות אחרי ניתוח"
+    },
+    {
+      "slug": "night-nurse",
+      "name": "אחות פרטית ללילה"
+    },
+    {
+      "slug": "elderly-care-nurse",
+      "name": "אחות לטיפול בקשישים"
+    },
+    {
+      "slug": "iv-treatment-home",
+      "name": "טיפולי IV ועירוי בבית"
+    },
+    {
+      "slug": "palliative-care",
+      "name": "סיעוד פליאטיבי בבית"
+    },
+    {
+      "slug": "rehabilitation-nurse",
+      "name": "אחות לשיקום בבית"
+    },
+    {
+      "slug": "home-medical-supervision",
+      "name": "השגחה רפואית בבית"
+    }
+  ],
+  "cities": [
+    {
+      "slug": "tel-aviv",
+      "name": "תל אביב"
+    },
+    {
+      "slug": "jerusalem",
+      "name": "ירושלים"
+    },
+    {
+      "slug": "haifa",
+      "name": "חיפה"
+    },
+    {
+      "slug": "rishon-lezion",
+      "name": "ראשון לציון"
+    },
+    {
+      "slug": "petah-tikva",
+      "name": "פתח תקווה"
+    },
+    {
+      "slug": "netanya",
+      "name": "נתניה"
+    },
+    {
+      "slug": "beer-sheva",
+      "name": "באר שבע"
+    },
+    {
+      "slug": "ashdod",
+      "name": "אשדוד"
+    },
+    {
+      "slug": "ashkelon",
+      "name": "אשקלון"
+    },
+    {
+      "slug": "holon",
+      "name": "חולון"
+    },
+    {
+      "slug": "bnei-brak",
+      "name": "בני ברק"
+    },
+    {
+      "slug": "ramat-gan",
+      "name": "רמת גן"
+    },
+    {
+      "slug": "herzliya",
+      "name": "הרצליה"
+    },
+    {
+      "slug": "rehovot",
+      "name": "רחובות"
+    },
+    {
+      "slug": "kfar-saba",
+      "name": "כפר סבא"
+    },
+    {
+      "slug": "raanana",
+      "name": "רעננה"
+    },
+    {
+      "slug": "modiin",
+      "name": "מודיעין"
+    }
+  ],
+  "existingTitles": [
+    "מתי צריך אחות פרטית? המדריך המלא למשפחות",
+    "אחות לאחר ניתוח בבית: מה לצפות בשבוע הראשון",
+    "כמה עולה אחות פרטית בישראל? גורמי מחיר והחזרים",
+    "אחות פרטית ללילה: מתי זה הכרחי ואיך זה נראה בפועל",
+    "השגחה רפואית בבית — מעבר לביקור אצל רופא המשפחה",
+    "טיפול בקשישים בבית: בטיחות, כבוד ושגרה בריאה",
+    "התאוששות אחרי ניתוח בבית: צעד אחר צעד",
+    "אחות פרטית לחולי סרטן: ליווי בטיפולים ובימים הקשים",
+    "אחות לחולה סיעודי לאורך זמן: איך לבנות תוכנית יציבה",
+    "טיפול רפואי בבית מול אשפוז — מתי בית חולים ומתי בית?",
+    "אחות פרטית לפי שעה מול ליווי מלא — איך בוחרים נכון",
+    "אחות פרטית בבית חולים: זכויות, תפקיד והתאמה למשפחה",
+    "טיפול בפצעים ותפרים בבית: מתי להזעיק מיד",
+    "אנטיביוטיקה דרך הוריד בבית — בטיחות ותיאום עם הרופא",
+    "אחות פרטית לדמנציה: כלים למשפחה ולמטופל",
+    "סיעוד פליאטיבי בבית: הבטחת איכות חיים בשלבים מתקדמים",
+    "שיקום אחרי אירוע מוחי בבית — תפקיד האחות המוסמכת",
+    "אחות לילד בבית אחרי אשפוז: מה ההורים צריכים לדעת",
+    "ניהול תרופות בבית: טעויות נפוצות ואיך מונעים אותן",
+    "מניעת נפילות בבית — מדריך פרקטי לקשישים",
+    "אחות אחרי לידה בבית: התאוששות, תינוק והדרכת הורים",
+    "אחות פרטית במחלות כרוניות: סוכרת, לב ודרכי נשימה",
+    "תזונה והידרציה בקשישים — למה האחות מקפידה על הפרטים הקטנים",
+    "איך לבחור חברת אחיות פרטיות שמייצרת אמון אמיתי",
+    "ביטוח והחזרים לשירות אחות פרטית — מה לבדוק לפני שמתחילים",
+    "אחות פרטית במרכז הארץ: דינמיקה עירונית וזמני הגעה",
+    "אחות פרטית בירושלים: רגישות תרבותית ושירות לכל המגזרים",
+    "אחות פרטית בצפון: רמב\"ם, פריפריה וטיפול בקהילות מגוונות",
+    "אחות פרטית בדרום ובנגב: מרחקים, סורוקה ושירות מהיר",
+    "מיתוסים על אחות פרטית — מה נכון ומה להתייחס אליו בחשדנות"
+  ],
+  "existingSlugs": [
+    "when-to-hire-private-nurse",
+    "post-surgery-nurse-at-home",
+    "private-nurse-cost-israel",
+    "night-nurse-guide",
+    "home-medical-supervision-guide",
+    "elderly-care-at-home",
+    "recovery-after-surgery-home",
+    "cancer-patient-private-nurse",
+    "nursing-long-term-patient",
+    "home-care-vs-hospital",
+    "private-nurse-hourly-vs-full",
+    "hospital-private-nurse-guide",
+    "wound-care-at-home",
+    "iv-antibiotics-home",
+    "dementia-family-guide",
+    "palliative-home-intro",
+    "stroke-recovery-home",
+    "pediatric-nurse-home",
+    "medication-management-home",
+    "fall-prevention-elderly",
+    "postpartum-nurse",
+    "chronic-conditions-nurse",
+    "nutrition-hydration-elderly",
+    "choosing-nurse-agency",
+    "insurance-reimbursement-nurse",
+    "mobile-nurse-tel-aviv-area",
+    "jerusalem-cultural-sensitivity",
+    "north-israel-nurse",
+    "south-negev-nurse",
+    "faq-private-nurse-myths"
+  ],
+  "article": {
+    "minWords": 900,
+    "maxWords": 1500,
+    "faqCount": 5
+  },
+  "models": {
+    "writer": "claude-sonnet-5-5",
+    "reviewer": "claude-sonnet-5-5"
+  },
+  "qa": {
+    "minScore": 8,
+    "maxRewrites": 1,
+    "maxKeywordsPerRun": 2
+  }
+}
